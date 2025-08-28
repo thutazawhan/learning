@@ -1,0 +1,125 @@
+$(document).ready(function(){
+
+    // start backto top 
+
+    $(".btn-backtotops").hide();
+    $(window).scroll(function(){
+
+        let getscrolltop = $(this).scrollTop();
+            // console.log(getscrolltop);
+
+            if(getscrolltop >= 400){
+                $(".btn-backtotops").fadeIn(1000);
+            }else{
+                $(".btn-backtotops").fadeOut(1000);
+            }
+
+    });
+
+    // end backto top /
+
+    // Start Nav Bar
+        $(window).scroll(function(){
+
+            let getscrolltop = $(this).scrollTop();
+            // console.log(getscrolltop);
+
+            if(getscrolltop >= 200){
+                $('.navbar').addClass("navmenus");
+            }else{
+                $('.navbar').removeClass("navmenus");
+            }
+
+        });
+
+
+        $(".navbuttons").click(function(){
+            $(this).toggleClass('crossxs');
+        });
+
+
+    // End Nav Bar
+
+
+    // Start Property Section
+
+    $(".propertylists").click(function(){
+    //    $(this).addClass("activeitems");
+
+    $(this).addClass("activeitems").siblings().removeClass('activeitems');
+
+    // const filtervalue = $(this).attr('data-filter');
+    const filtervalue = $(this).data('filter');
+
+    // console.log(filtervalue);
+
+    if(filtervalue === "all"){
+        $(".filters").show("slide",500);
+    }else{
+        // Metod 1
+        // $(".filters").hide();
+        // $('.filters').filter('.'+filtervalue).show();
+
+
+        $('.filters').not('.'+filtervalue).hide('slide',500);
+        $('.filters').filter('.'+filtervalue).show('slide',500);
+    }
+
+
+    
+
+    });
+
+
+    // End Property Section
+
+
+
+    // Start Adv Section
+
+    $(window).scroll(function(){
+
+            let getscrolltop = $(this).scrollTop();
+            // console.log(getscrolltop);
+
+            if(getscrolltop >= 1200){
+                $('.advimages').addClass("formlefts");
+                $('.advtexts').addClass("fromrights");
+            }else{
+                $('.advimages').removeClass("formlefts");
+                $('.advtexts').removeClass("fromrights");
+            }
+
+        });
+
+
+    // End Adv Section
+
+
+    // Start Footer Section
+
+    const getyear = document.getElementById("getyear");
+    const getfullyear = new Date().getFullYear();
+    getyear.textContent = getfullyear;
+
+    // End Footer Section
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+});
